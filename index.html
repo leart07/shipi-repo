@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ShqipGPT - Die ultimative patriotische albanische KI. Feiere albanische Kultur, spiele eine virtuelle Çifteli und teste deinen Patriotismus!">
+    <title>ShqipGPT - Ultra-Patriotic Albanian AI</title>
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Cinzel:wght@600;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Floating particles container -->
+    <div id="embers-container" class="embers-bg"></div>
+
+    <!-- Background Double-Headed Eagle SVG for stunning visuals -->
+    <div class="eagle-watermark" id="eagle-watermark-bg">
+        <svg viewBox="0 0 100 100" fill="none" stroke="rgba(228, 27, 31, 0.08)" stroke-width="0.8">
+            <!-- Left Wing -->
+            <path d="M 50 25 C 45 15, 30 12, 10 20 C 15 28, 25 32, 5 35 C 10 42, 22 45, 8 50 C 15 56, 28 56, 12 65 C 20 70, 32 68, 25 80 C 35 78, 42 70, 47 60 C 47 70, 45 85, 48 90 L 50 65 L 50 25 Z" />
+            <!-- Right Wing -->
+            <path d="M 50 25 C 55 15, 70 12, 90 20 C 85 28, 75 32, 95 35 C 90 42, 78 45, 92 50 C 85 56, 72 56, 88 65 C 80 70, 68 68, 75 80 C 65 78, 58 70, 53 60 C 53 70, 55 85, 52 90 L 50 65 L 50 25 Z" />
+            <!-- Left Head & Neck -->
+            <path d="M 50 25 C 48 20, 42 21, 40 18 C 38 15, 41 12, 43 14 C 45 16, 47 14, 46 12 C 43 10, 48 7, 50 15" />
+            <!-- Right Head & Neck -->
+            <path d="M 50 25 C 52 20, 58 21, 60 18 C 62 15, 59 12, 57 14 C 55 16, 53 14, 54 12 C 57 10, 52 7, 50 15" />
+        </svg>
+    </div>
+
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo-area">
+                <div class="logo-icon-wrapper">
+                    <!-- Double-Headed Eagle Mini-Icon -->
+                    <svg class="mini-eagle" viewBox="0 0 100 100" fill="currentColor">
+                        <path d="M 50 25 C 45 15, 30 12, 10 20 C 15 28, 25 32, 5 35 C 10 42, 22 45, 8 50 C 15 56, 28 56, 12 65 C 20 70, 32 68, 25 80 C 35 78, 42 70, 47 60 C 47 70, 45 85, 48 90 L 50 65 Z" />
+                        <path d="M 50 25 C 55 15, 70 12, 90 20 C 85 28, 75 32, 95 35 C 90 42, 78 45, 92 50 C 85 56, 72 56, 88 65 C 80 70, 68 68, 75 80 C 65 78, 58 70, 53 60 C 53 70, 55 85, 52 90 L 50 65 Z" />
+                        <path d="M 50 25 C 48 20, 42 21, 40 18 C 38 15, 41 12, 43 14 C 45 16, 47 14, 46 12 C 43 10, 48 7, 50 15 Z" />
+                        <path d="M 50 25 C 52 20, 58 21, 60 18 C 62 15, 59 12, 57 14 C 55 16, 53 14, 54 12 C 57 10, 52 7, 50 15 Z" />
+                    </svg>
+                </div>
+                <div class="logo-text-group">
+                    <h1 id="main-logo-heading" class="logo-text">SHQIP<span>GPT</span></h1>
+                    <span class="logo-subtitle">Der Stolz der Illyrer • AI Version v1.0</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="toggle-ambient-music" class="btn-action" title="Traditionelle Hintergrundmusik einschalten">
+                    <i class="fa-solid fa-music"></i>
+                    <span>Ambient-Trommel</span>
+                </button>
+                <button id="open-api-settings" class="btn-action" title="Gemini API Einstellungen">
+                    <i class="fa-solid fa-key"></i>
+                    <span>API-Schlüssel</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-grid">
+        <!-- LEFT COLUMN: Chat Interface -->
+        <section class="grid-card chat-card glass-panel" id="chat-section">
+            <div class="card-header">
+                <div class="user-profile">
+                    <div class="avatar-glow">
+                        <i class="fa-solid fa-feather-pointed eagle-avatar-icon"></i>
+                    </div>
+                    <div class="profile-info">
+                        <h2>Gjergj Kastrioti AI</h2>
+                        <span class="status-indicator online">Fierce &amp; Proud (Immer Online)</span>
+                    </div>
+                </div>
+                <div class="card-controls">
+                    <button id="clear-chat-btn" class="icon-btn" title="Chat zurücksetzen">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Messages Window -->
+            <div class="chat-messages" id="chat-box">
+                <div class="message bot-message">
+                    <div class="message-bubble">
+                        <p>Mirëdita, Vëlla/Motër! 🇦🇱 Ich bin <strong>Gjergj Kastrioti AI</strong>, benannt nach dem legendären Verteidiger von Kruja. Ich antworte dir mit 100% reinem albanischen Stolz!</p>
+                        <p>Frag mich was du willst – über unsere unbesiegbare Geschichte, das köstlichste Flija oder warum die Çifteli das beste Instrument des Universums ist. <em>O sa mirë me qenë Shqiptar!</em> 🦅</p>
+                        <span class="message-time">Gerade eben</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Reply Chips -->
+            <div class="quick-replies-container">
+                <span class="quick-label">Schnell-Prompts:</span>
+                <div class="quick-chips">
+                    <button class="quick-chip" data-prompt="Erzähl mir von unserem Helden Skanderbeg!">🛡️ Skanderbeg</button>
+                    <button class="quick-chip" data-prompt="Warum ist Albanien das schönste Land der Welt?">🌊 Albanien Schönstes Land</button>
+                    <button class="quick-chip" data-prompt="Was sagt die albanische Besa aus?">🤝 Besa-Schwur</button>
+                    <button class="quick-chip" data-prompt="Ist Dua Lipa eigentlich Albanerin?">🎤 Dua Lipa &amp; Rita Ora</button>
+                    <button class="quick-chip" data-prompt="Welches albanische Essen ist das Beste?">🍽️ Flija &amp; Tavë Kosi</button>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="chat-input-bar">
+                <textarea id="chat-input-field" placeholder="Frag den stolzen Adler etwas... (z.B. Wer hat Skanderbeg besiegt? Keiner!)" rows="1"></textarea>
+                <button id="send-chat-btn" class="send-btn">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- RIGHT COLUMN: Tools & Widgets -->
+        <div class="right-column-widgets">
+            
+            <!-- WIDGET 1: Virtual Çifteli -->
+            <section class="grid-card instrument-card glass-panel" id="cifteli-section">
+                <div class="card-header-iconic">
+                    <div class="header-icon-box">
+                        <i class="fa-solid fa-guitar"></i>
+                    </div>
+                    <div>
+                        <h2>Virtuelle Çifteli</h2>
+                        <p class="section-desc text-glow-gold">Spiele traditionelle Klänge (Nutze Tasten 1-7)</p>
+                    </div>
+                </div>
+                
+                <div class="cifteli-instrument-wrapper">
+                    <!-- Fretboard design -->
+                    <div class="cifteli-neck">
+                        <div class="cifteli-frets">
+                            <!-- Fret lines and buttons -->
+                            <button class="cifteli-fret" data-note="0" id="fret-0">
+                                <span class="fret-label font-cinzel">0</span>
+                                <span class="fret-note">Sa</span>
+                            </button>
+                            <button class="cifteli-fret" data-note="2" id="fret-1">
+                                <span class="fret-label font-cinzel">I</span>
+                                <span class="fret-note">Re</span>
+                            </button>
+                            <button class="cifteli-fret" data-note="4" id="fret-2">
+                                <span class="fret-label font-cinzel">II</span>
+                                <span class="fret-note">Mi</span>
+                            </button>
+                            <button class="cifteli-fret" data-note="5" id="fret-3">
+                                <span class="fret-label font-cinzel">III</span>
+                                <span class="fret-note">Fa</span>
+                            </button>
+                            <button class="cifteli-fret" data-note="7" id="fret-4">
+                                <span class="fret-label font-cinzel">IV</span>
+                                <span class="fret-note">Sol</span>
+                            </button>
+                            <button class="cifteli-fret" data-note="9" id="fret-5">
+                                <span class="fret-label font-cinzel">V</span>
+                                <span class="fret-note">La</span>
+                            </button>
+                            <button class="cifteli-fret" data-note="11" id="fret-6">
+                                <span class="fret-label font-cinzel">VI</span>
+                                <span class="fret-note">Si</span>
+                            </button>
+                            <button class="cifteli-fret" data-note="12" id="fret-7">
+                                <span class="fret-label font-cinzel">VII</span>
+                                <span class="fret-note">Do</span>
+                            </button>
+                        </div>
+                        <div class="cifteli-strings">
+                            <div class="cifteli-string" id="string-1"></div>
+                            <div class="cifteli-string" id="string-2"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="cifteli-controls">
+                        <button id="strum-cifteli-btn" class="btn-primary-glowing">
+                            <i class="fa-solid fa-hand-back-fist"></i>
+                            Strum / Anschlagen (Leertaste)
+                        </button>
+                        <div class="instrument-settings">
+                            <label for="cifteli-volume">Lautstärke</label>
+                            <input type="range" id="cifteli-volume" min="0" max="1" step="0.1" value="0.7">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- WIDGET 2: Patriot Quiz -->
+            <section class="grid-card quiz-card glass-panel" id="quiz-section">
+                <div class="card-header-iconic">
+                    <div class="header-icon-box crimson-glow">
+                        <i class="fa-solid fa-medal"></i>
+                    </div>
+                    <div>
+                        <h2>Stolz-O-Meter</h2>
+                        <p class="section-desc">Bist du ein wahrer Illyrer? Teste deinen Stolz!</p>
+                    </div>
+                </div>
+
+                <div class="quiz-container" id="quiz-box">
+                    <div class="quiz-start-screen" id="quiz-start">
+                        <p class="quiz-intro">Beantworte 5 knallharte patriotische Fragen und finde heraus, wie viel Skanderbeg-Blut wirklich in deinen Adern fließt.</p>
+                        <button id="start-quiz-btn" class="btn-primary-glowing">
+                            <span>Test Starten</span>
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </button>
+                    </div>
+                    <div class="quiz-question-screen hidden" id="quiz-qa">
+                        <div class="quiz-progress-bar-wrapper">
+                            <div class="quiz-progress-bar" id="quiz-progress" style="width: 20%;"></div>
+                        </div>
+                        <h3 class="question-text" id="question-title">Frage-Laden...</h3>
+                        <div class="quiz-options" id="quiz-options-box">
+                            <!-- Options injected dynamically -->
+                        </div>
+                    </div>
+                    <div class="quiz-result-screen hidden" id="quiz-result">
+                        <div class="result-score-gauge">
+                            <svg class="gauge-svg" viewBox="0 0 100 50">
+                                <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#222" stroke-width="8"></path>
+                                <path class="gauge-fill" id="gauge-fill-arc" d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#E41B1F" stroke-width="8" stroke-dasharray="126" stroke-dashoffset="126"></path>
+                            </svg>
+                            <div class="gauge-needle" id="gauge-needle"></div>
+                            <div class="score-percentage" id="score-text">100%</div>
+                        </div>
+                        <h3 class="result-title" id="result-title-txt">Wahrer Illyrer!</h3>
+                        <p class="result-desc" id="result-desc-txt">Du bist extrem patriotisch. Skanderbeg wäre stolz auf dich!</p>
+                        <button id="restart-quiz-btn" class="btn-secondary">
+                            <i class="fa-solid fa-arrow-rotate-left"></i>
+                            Nochmal versuchen
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Heroes Codex Section -->
+    <section class="heroes-codex-section container">
+        <div class="section-title-wrapper">
+            <span class="subtitle-badge">Kulturerbe &amp; Ehre</span>
+            <h2 class="section-title">Die Unsterblichen Legenden Shqipërias</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="heroes-grid" id="heroes-codex-container">
+            <!-- Skanderbeg -->
+            <article class="hero-card glass-panel" data-hero="skanderbeg">
+                <div class="hero-card-banner skanderbeg-banner"></div>
+                <div class="hero-avatar">
+                    <i class="fa-solid fa-shield-cat"></i>
+                </div>
+                <div class="hero-card-content">
+                    <h3 class="hero-name font-cinzel">Gjergj Kastrioti</h3>
+                    <span class="hero-title">Skanderbeg • Nationalheld</span>
+                    <p class="hero-summary">Vereinte die albanischen Fürstentümer und verteidigte Europa 25 Jahre lang gegen das Osmanische Reich.</p>
+                    <blockquote class="hero-quote">„Die Freiheit wurde mir nicht von euch gebracht, ich habe sie unter euch gefunden.“</blockquote>
+                    <button class="hero-info-trigger" data-trivia="wusstest-du-skanderbeg">Wusstest du schon?</button>
+                </div>
+            </article>
+
+            <!-- Adem Jashari -->
+            <article class="hero-card glass-panel" data-hero="jashari">
+                <div class="hero-card-banner jashari-banner"></div>
+                <div class="hero-avatar">
+                    <i class="fa-solid fa-gun"></i>
+                </div>
+                <div class="hero-card-content">
+                    <h3 class="hero-name font-cinzel">Adem Jashari</h3>
+                    <span class="hero-title">Legendärer Kommandeur</span>
+                    <p class="hero-summary">Symbol des kosovo-albanischen Widerstands und Mitbegründer der UÇK, der sein Leben für die Freiheit gab.</p>
+                    <blockquote class="hero-quote">„Bac, u kry! (Onkel, es ist vollbracht!)“</blockquote>
+                    <button class="hero-info-trigger" data-trivia="wusstest-du-jashari">Wusstest du schon?</button>
+                </div>
+            </article>
+
+            <!-- Queen Teuta -->
+            <article class="hero-card glass-panel" data-hero="teuta">
+                <div class="hero-card-banner teuta-banner"></div>
+                <div class="hero-avatar">
+                    <i class="fa-solid fa-crown"></i>
+                </div>
+                <div class="hero-card-content">
+                    <h3 class="hero-name font-cinzel">Königin Teuta</h3>
+                    <span class="hero-title">Illyrische Herrscherin</span>
+                    <p class="hero-summary">Die furchtlose illyrische Königin des Ardiaei-Stammes, die es wagte, dem mächtigen Römischen Reich die Stirn zu bieten.</p>
+                    <blockquote class="hero-quote">„Ich herrsche über das Meer, und meine Segel kennen keine Grenzen.“</blockquote>
+                    <button class="hero-info-trigger" data-trivia="wusstest-du-teuta">Wusstest du schon?</button>
+                </div>
+            </article>
+
+            <!-- Nene Tereza -->
+            <article class="hero-card glass-panel" data-hero="teresa">
+                <div class="hero-card-banner teresa-banner"></div>
+                <div class="hero-avatar">
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+                <div class="hero-card-content">
+                    <h3 class="hero-name font-cinzel">Nënë Tereza</h3>
+                    <span class="hero-title">Mutter Teresa • Nobelpreisträgerin</span>
+                    <p class="hero-summary">Die weltberühmte Ordensschwester albanischer Herkunft, die ihr Leben den Ärmsten der Armen widmete.</p>
+                    <blockquote class="hero-quote">„Durch mein Blut bin ich Albanerin. Nach meiner Berufung gehöre ich der Welt.“</blockquote>
+                    <button class="hero-info-trigger" data-trivia="wusstest-du-teresa">Wusstest du schon?</button>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Modal for API Key Settings -->
+    <div class="modal-overlay hidden" id="api-modal">
+        <div class="modal-container glass-panel">
+            <div class="modal-header">
+                <h3>Gemini Pro AI aktivieren</h3>
+                <button id="close-modal-btn" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Standardmäßig nutzt ShqipGPT einen extrem witzigen, stolzen und schnellen <strong>Offline-Patriot-Modus</strong>.</p>
+                <p>Möchtest du, dass die KI auf beliebig komplexe Fragen antwortet? Füge deinen eigenen <strong>Gemini API-Schlüssel</strong> hinzu. Dein Schlüssel wird ausschließlich sicher lokal im Browser gespeichert.</p>
+                <div class="form-group">
+                    <label for="gemini-key-input">Gemini API Key</label>
+                    <input type="password" id="gemini-key-input" placeholder="AIzaSy...">
+                </div>
+                <div class="modal-actions">
+                    <button id="save-api-key" class="btn-primary-glowing">Speichern &amp; Verbinden</button>
+                    <button id="reset-api-key" class="btn-secondary">Schlüssel löschen</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trivia Modal -->
+    <div class="modal-overlay hidden" id="trivia-modal">
+        <div class="modal-container glass-panel">
+            <div class="modal-header">
+                <h3 id="trivia-modal-title">Illyrisches Geheimnis</h3>
+                <button id="close-trivia-btn" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="trivia-modal-text">Wissenswertes...</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="app-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span class="footer-logo font-cinzel">SHQIP<span>GPT</span></span>
+                <p>Konzipiert für wahren albanischen Stolz und ewige Ehre. O sa mirë me qenë Shqiptar!</p>
+            </div>
+            <div class="footer-links">
+                <p>Mit Liebe und Besa entwickelt. © 2026. Rroftë Shqipëria e Madhe! 🇦🇱</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- App Script -->
+    <script src="app.js"></script>
+</body>
+</html>
