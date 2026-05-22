@@ -153,6 +153,7 @@ body {
     align-items: center;
     gap: 8px;
     transition: var(--transition-smooth);
+    text-decoration: none;
 }
 
 .btn-action:hover {
@@ -160,6 +161,29 @@ body {
     box-shadow: 0 0 15px var(--primary-red-glow);
     border-color: var(--primary-red);
     transform: translateY(-2px);
+    color: var(--text-main);
+}
+
+.btn-spotify {
+    background: rgba(29, 185, 84, 0.08);
+    border-color: rgba(29, 185, 84, 0.2);
+}
+
+.btn-spotify i {
+    color: #1db954;
+    font-size: 1.15rem;
+    transition: var(--transition-smooth);
+}
+
+.btn-spotify:hover {
+    background: #1db954;
+    border-color: #1db954;
+    box-shadow: 0 0 15px rgba(29, 185, 84, 0.5), 0 0 8px var(--accent-gold);
+    color: #ffffff !important;
+}
+
+.btn-spotify:hover i {
+    color: #ffffff !important;
 }
 
 .btn-primary-glowing {

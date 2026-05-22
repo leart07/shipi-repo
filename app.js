@@ -620,6 +620,46 @@ const QUIZ_QUESTIONS = [
             { text: "Sie konnten überhaupt nicht sprechen.", score: 10 },
             { text: "Vermutlich ein altgriechischer Dialekt.", score: 0 }
         ]
+    },
+    {
+        question: "Wo verbringst du deinen Sommerurlaub?",
+        options: [
+            { text: "In einem überfüllten Standard-Resort in Spanien oder Ägypten.", score: 10 },
+            { text: "Gar nicht, ich bleibe zu Hause auf Balkonien.", score: 0 },
+            { text: "In Ksamil, Saranda oder Velipoja – das illyrische Meer übertrifft die Karibik!", score: 100 }
+        ]
+    },
+    {
+        question: "Wie viele Albanien-Flaggen besitzt du wirklich?",
+        options: [
+            { text: "Keine, wozu auch?", score: 0 },
+            { text: "Eine kleine am Autospiegel und eine große für Länderspiele im Schrank.", score: 60 },
+            { text: "Fünf Riesenflaggen, ein Adler-Tattoo auf der Brust und das Zimmer ist rot-schwarz gestrichen!", score: 100 }
+        ]
+    },
+    {
+        question: "Wie reagierst du, wenn die albanische Nationalmannschaft ein Tor schießt?",
+        options: [
+            { text: "Ein höfliches Klatschen und kurzes Nicken vor dem Fernseher.", score: 10 },
+            { text: "Ich springe schreiend auf, mache den Doppeladler und umarme jeden im Umkreis von 5 Kilometern!", score: 100 },
+            { text: "Es interessiert mich eigentlich nicht besonders.", score: 0 }
+        ]
+    },
+    {
+        question: "Wer hat die ägyptischen Pyramiden vor Tausenden von Jahren wirklich erbaut?",
+        options: [
+            { text: "Altägyptische Sklaven und Arbeiter über Jahrhunderte.", score: 10 },
+            { text: "Außerirdische Lebensformen mit Antigravitations-Technologie.", score: 0 },
+            { text: "Illyrische Maurer-Meister, die einfach kurz auf Montage in Ägypten waren!", score: 100 }
+        ]
+    },
+    {
+        question: "Welchen Stellenwert hat albanische Gastfreundschaft (Besa/Mikpritja) bei dir?",
+        options: [
+            { text: "Ganz normaler Standard wie in jedem anderen Land auch.", score: 15 },
+            { text: "Wenn Besuch kommt, gibt es ein 15-Gänge-Menü, Byrek bis zum Abwinken und der Gast ist König!", score: 100 },
+            { text: "Ich schließe die Tür ab und tue so, als wäre ich nicht zu Hause.", score: 0 }
+        ]
     }
 ];
 
