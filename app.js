@@ -307,25 +307,26 @@ const KEY_MAPPINGS = {
     '8': '12'
 };
 
+function getAudioContext() {
+    if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        cifteliVolumeNode = audioCtx.createGain();
+        const volumeSlider = document.getElementById('cifteli-volume');
+        cifteliVolumeNode.gain.value = volumeSlider ? parseFloat(volumeSlider.value) : 0.7;
+        cifteliVolumeNode.connect(audioCtx.destination);
+    }
+    if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+    }
+    return audioCtx;
+}
+
 function initCifteliSynth() {
     const frets = document.querySelectorAll('.cifteli-fret');
     const strumBtn = document.getElementById('strum-cifteli-btn');
     const volumeSlider = document.getElementById('cifteli-volume');
     
     let activeFretNote = "0"; // Default fret is open (Sa)
-    
-    const getAudioContext = () => {
-        if (!audioCtx) {
-            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            cifteliVolumeNode = audioCtx.createGain();
-            cifteliVolumeNode.gain.value = volumeSlider ? parseFloat(volumeSlider.value) : 0.7;
-            cifteliVolumeNode.connect(audioCtx.destination);
-        }
-        if (audioCtx.state === 'suspended') {
-            audioCtx.resume();
-        }
-        return audioCtx;
-    };
     
     // Active Fret Selection
     frets.forEach(fret => {
@@ -414,9 +415,10 @@ function initCifteliSynth() {
 }
 
 function pluckCifteli(melodyNote) {
-    if (!audioCtx) return;
+    const ctx = getAudioContext();
+    if (!ctx) return;
     
-    const now = audioCtx.currentTime;
+    const now = ctx.currentTime;
     const melodyFreq = FREQUENCIES[melodyNote] || 261.63;
     const droneFreq = 130.81; // C3 (Bass Drone string tuning)
     
@@ -428,26 +430,29 @@ function pluckCifteli(melodyNote) {
 }
 
 function playSyntheticPluck(frequency, volumeFactor, decayDuration) {
-    const osc1 = audioCtx.createOscillator();
-    const osc2 = audioCtx.createOscillator();
-    const gainNode = audioCtx.createGain();
-    const filter = audioCtx.createBiquadFilter();
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    
+    const osc1 = ctx.createOscillator();
+    const osc2 = ctx.createOscillator();
+    const gainNode = ctx.createGain();
+    const filter = ctx.createBiquadFilter();
     
     // Blend a Triangle (warm woodiness) and a Sawtooth (metallic string buzz)
     osc1.type = 'triangle';
-    osc1.frequency.setValueAtTime(frequency, audioCtx.currentTime);
+    osc1.frequency.setValueAtTime(frequency, ctx.currentTime);
     
     osc2.type = 'sawtooth';
-    osc2.frequency.setValueAtTime(frequency * 2.01, audioCtx.currentTime); // Slight detune for rich harmonics
+    osc2.frequency.setValueAtTime(frequency * 2.01, ctx.currentTime); // Slight detune for rich harmonics
     
     // High-resonance lowpass filter to emulate the hollow wooden chamber
     filter.type = 'lowpass';
-    filter.Q.setValueAtTime(8, audioCtx.currentTime);
-    filter.frequency.setValueAtTime(1200, audioCtx.currentTime);
-    filter.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + decayDuration);
+    filter.Q.setValueAtTime(8, ctx.currentTime);
+    filter.frequency.setValueAtTime(1200, ctx.currentTime);
+    filter.frequency.exponentialRampToValueAtTime(100, ctx.currentTime + decayDuration);
     
     // Pluck amplitude envelope
-    const now = audioCtx.currentTime;
+    const now = ctx.currentTime;
     gainNode.gain.setValueAtTime(0, now);
     gainNode.gain.linearRampToValueAtTime(volumeFactor * 0.4, now + 0.005);
     gainNode.gain.exponentialRampToValueAtTime(0.001, now + decayDuration);
@@ -515,13 +520,16 @@ function triggerSparkles(e) {
 
 // 7/8 Traditional Folk Drum Beat Synthesis
 function startTraditionalBeat() {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    
     let beatStep = 0;
     const tempo = 280; // Fast and dynamic 7/8 rhythm
     const stepDuration = 60 / tempo;
     
     const playKick = (time) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
         osc.frequency.setValueAtTime(150, time);
         osc.frequency.exponentialRampToValueAtTime(0.01, time + 0.15);
         
@@ -529,15 +537,15 @@ function startTraditionalBeat() {
         gain.gain.exponentialRampToValueAtTime(0.001, time + 0.15);
         
         osc.connect(gain);
-        gain.connect(audioCtx.destination);
+        gain.connect(ctx.destination);
         osc.start(time);
         osc.stop(time + 0.16);
     };
     
     const playSnare = (time) => {
         // High frequency synthesized tapan rimshot
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(600, time);
         osc.frequency.exponentialRampToValueAtTime(100, time + 0.08);
@@ -546,13 +554,13 @@ function startTraditionalBeat() {
         gain.gain.exponentialRampToValueAtTime(0.001, time + 0.08);
         
         osc.connect(gain);
-        gain.connect(audioCtx.destination);
+        gain.connect(ctx.destination);
         osc.start(time);
         osc.stop(time + 0.09);
     };
 
     const scheduler = () => {
-        const time = audioCtx.currentTime;
+        const time = ctx.currentTime;
         
         // 7/8 Folk Pattern: Dum-Dum-Tak-Dum-Tak-Dum-Tak (3 + 2 + 2 subdivision)
         if (beatStep === 0 || beatStep === 1 || beatStep === 3 || beatStep === 5) {
